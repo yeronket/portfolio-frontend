@@ -163,4 +163,4 @@ MIT License - feel free to use this portfolio as a template for your own!
 
 ---
 
-**Built with ❤️ using React, Tailwind CSS, and Framer Motion**
+**Built with ❤️ using React, Tailwind CSS, and Framer Motion**# portfolio-frontend
