@@ -6,8 +6,11 @@ server/node_modules/
 dist/
 build/
 
-# Environment variables (IMPORTANT - contains email password!)
+# Environment variables (IMPORTANT - keep secrets local)
+.env
+.env.*
 server/.env
+server/.env.*
 
 # Database files
 server/database.sqlite
