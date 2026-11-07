@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { FiGithub, FiLinkedin, FiTwitter, FiSend, FiMapPin, FiMail, FiMessageSquare, FiCalendar } from 'react-icons/fi';
 import { FaTelegram, FaWhatsapp } from 'react-icons/fa';
+import { useLanguage } from '../../context/LanguageContext';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -10,6 +11,7 @@ const Contact = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.2 });
+  const { t } = useLanguage();
 
   const handleChange = (e) => {
     setFormData(prev => ({ ...prev, [e.target.id]: e.target.value }));
@@ -108,7 +110,7 @@ const Contact = () => {
               transition={{ duration: 1, delay: 0.5 }}
             />
             <span className="text-blue-400 font-black tracking-[0.2em] text-xs uppercase relative">
-              Get In Touch
+              {t.contact.sectionTitle}
               <span className="absolute -bottom-1 left-0 w-full h-px bg-gradient-to-r from-blue-400 to-transparent"></span>
             </span>
             <motion.span 
@@ -125,8 +127,8 @@ const Contact = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            Let's build{' '}
-            <span className="text-gradient-primary">something great.</span>
+            {t.contact.heading}{' '}
+            <span className="text-gradient-primary">{t.contact.headingGradient}</span>
           </motion.h2>
           
           <motion.p 
@@ -135,7 +137,7 @@ const Contact = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            I'm available for freelance work and open to new opportunities. Let's discuss your next project!
+            {t.contact.description}
           </motion.p>
         </motion.div>
 
@@ -150,10 +152,10 @@ const Contact = () => {
             {/* Contact Methods */}
             <div className="space-y-6">
               {[
-                { icon: FiMail, label: 'Email', value: 'workuteshome01@gmail.com', href: 'mailto:workuteshome01@gmail.com', color: 'text-blue-400' },
-                { icon: FaTelegram, label: 'Telegram', value: '@YERONKET2', href: 'https://t.me/YERONKET2', color: 'text-cyan-400' },
-                { icon: FaWhatsapp, label: 'WhatsApp', value: '+251967895481', href: 'https://wa.me/0967895481', color: 'text-green-400' },
-                { icon: FiMapPin, label: 'Location', value: 'Ethiopia', href: null, color: 'text-purple-400' },
+                { icon: FiMail, label: t.contact.labels.email, value: 'workuteshome01@gmail.com', href: 'mailto:workuteshome01@gmail.com', color: 'text-blue-400' },
+                { icon: FaTelegram, label: t.contact.labels.telegram, value: '@YERONKET2', href: 'https://t.me/YERONKET2', color: 'text-cyan-400' },
+                { icon: FaWhatsapp, label: t.contact.labels.whatsapp, value: '+251967895481', href: 'https://wa.me/0967895481', color: 'text-green-400' },
+                { icon: FiMapPin, label: t.contact.labels.location, value: 'Ethiopia', href: null, color: 'text-purple-400' },
               ].map(({ icon: Icon, label, value, href, color }) => (
                 <motion.div 
                   key={label} 
@@ -179,7 +181,7 @@ const Contact = () => {
 
             {/* Quick Actions */}
             <div className="space-y-4">
-              <p className="text-xs font-black text-gray-500 uppercase tracking-widest px-2">Quick Actions</p>
+              <p className="text-xs font-black text-gray-500 uppercase tracking-widest px-2">{t.contact.quickContact}</p>
               <div className="grid grid-cols-2 gap-4">
                 <motion.a
                   href="mailto:workuteshome01@gmail.com?subject=Project Inquiry&body=Hi Worku,%0D%0A%0D%0AI'd like to discuss a project with you.%0D%0A%0D%0ABest regards"
@@ -188,7 +190,7 @@ const Contact = () => {
                   whileTap={{ scale: 0.98 }}
                 >
                   <FiMail size={18} />
-                  <span>Send Email</span>
+                  <span>{t.contact.sendEmail}</span>
                 </motion.a>
                 <motion.a
                   href="/cv.pdf"
@@ -198,14 +200,14 @@ const Contact = () => {
                   whileTap={{ scale: 0.98 }}
                 >
                   <FiCalendar size={18} />
-                  <span>Download CV</span>
+                  <span>{t.contact.downloadCV}</span>
                 </motion.a>
               </div>
             </div>
 
             {/* Social Links */}
             <div className="pt-4">
-              <p className="text-xs font-black text-gray-500 uppercase tracking-widest mb-6 px-2">Follow me</p>
+              <p className="text-xs font-black text-gray-500 uppercase tracking-widest mb-6 px-2">{t.contact.connectWith}</p>
               <div className="flex items-center gap-4">
                 {[
                   { Icon: FiGithub, href: 'https://github.com/yeronket', label: 'GitHub' },
@@ -238,8 +240,8 @@ const Contact = () => {
             >
               {/* Form header */}
               <div className="text-center mb-8">
-                <h3 className="text-2xl font-black text-white mb-2">Send me a message</h3>
-                <p className="text-gray-400 text-sm">I'll get back to you within 24 hours</p>
+                <h3 className="text-2xl font-black text-white mb-2">{t.contact.formHeading}</h3>
+                <p className="text-gray-400 text-sm">{t.contact.formSubtitle}</p>
               </div>
 
               <div className="space-y-8 md:space-y-10">
@@ -250,7 +252,7 @@ const Contact = () => {
                   transition={{ duration: 0.6, delay: 0.8 }}
                 >
                   <label htmlFor="name" className="block text-sm font-black text-gray-400 uppercase tracking-widest mb-3">
-                    Full Name *
+                    {t.contact.name} {t.contact.required}
                   </label>
                   <input
                     type="text"
@@ -259,7 +261,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className="input-base"
-                    placeholder="John Doe"
+                    placeholder={t.contact.namePlaceholder}
                   />
                 </motion.div>
 
@@ -270,7 +272,7 @@ const Contact = () => {
                   transition={{ duration: 0.6, delay: 0.9 }}
                 >
                   <label htmlFor="email" className="block text-sm font-black text-gray-400 uppercase tracking-widest mb-3">
-                    Email Address *
+                    {t.contact.email} {t.contact.required}
                   </label>
                   <input
                     type="email"
@@ -279,7 +281,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className="input-base"
-                    placeholder="john@example.com"
+                    placeholder={t.contact.emailPlaceholder}
                   />
                 </motion.div>
 
@@ -290,7 +292,7 @@ const Contact = () => {
                   transition={{ duration: 0.6, delay: 1.0 }}
                 >
                   <label htmlFor="message" className="block text-sm font-black text-gray-400 uppercase tracking-widest mb-3">
-                    Project Details *
+                    {t.contact.message} {t.contact.required}
                   </label>
                   <textarea
                     id="message"
@@ -299,7 +301,7 @@ const Contact = () => {
                     required
                     rows={6}
                     className="input-base resize-none"
-                    placeholder="Tell me about your project, timeline, and budget..."
+                    placeholder={t.contact.messagePlaceholder}
                   />
                 </motion.div>
               </div>
@@ -313,7 +315,7 @@ const Contact = () => {
                   transition={{ duration: 0.4 }}
                 >
                   <FiMessageSquare size={20} />
-                  <span>Message sent successfully! I'll get back to you soon.</span>
+                  <span>{t.contact.successMessage}</span>
                 </motion.div>
               )}
               
@@ -324,7 +326,7 @@ const Contact = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4 }}
                 >
-                  {errorMessage}
+                  {errorMessage || t.contact.errorMessage}
                 </motion.div>
               )}
 
@@ -345,11 +347,11 @@ const Contact = () => {
                   {status === 'loading' ? (
                     <>
                       <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      Sending...
+                      {t.contact.sending}
                     </>
                   ) : (
                     <>
-                      Send Message
+                      {t.contact.sendMessage}
                       <motion.div
                         animate={{ x: [0, 3, 0], y: [0, -3, 0] }}
                         transition={{ duration: 1.5, repeat: Infinity }}

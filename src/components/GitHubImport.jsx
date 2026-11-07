@@ -30,7 +30,7 @@ const GitHubImport = ({ onImportComplete }) => {
         const message = data.error || data.message || 'Failed to fetch repositories';
 
         if (message.toLowerCase().includes('rate limit')) {
-          throw new Error('GitHub API rate limit reached. Add a GITHUB_TOKEN in the server/.env file or wait a few minutes and try again.');
+          throw new Error('GitHub rate limit reached. Add a GitHub token in the server .env file to continue.');
         }
 
         throw new Error(message === 'Not Found' ? 'User not found' : message);

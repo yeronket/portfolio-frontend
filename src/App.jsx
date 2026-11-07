@@ -12,7 +12,7 @@ function App() {
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-indigo-500/3 to-transparent rounded-full blur-3xl" />
       </div>
-      
+
       <Navbar />
       <main className="relative z-10">
         <Home />
@@ -21,7 +21,6 @@ function App() {
         <Projects />
         <Contact />
       </main>
-
       {/* Footer */}
       <footer className="relative z-10 py-8 border-t border-white/5 bg-[#0a0a0a]/80 backdrop-blur-xl">
         <div className="mx-auto px-4 text-center">

@@ -1,35 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-
-const EXPERIENCES = [
-  {
-    role: 'Senior Full Stack Developer',
-    company: 'Tech Solutions Inc.',
-    period: '2023 - Present',
-    description: 'Led a team of 4 developers to build a modern SaaS platform. Migrated legacy infrastructure to a scalable Next.js and Node.js microservices architecture, improving overall performance by 40%. Implemented CI/CD pipelines and established coding standards.',
-    achievements: ['40% performance improvement', 'Led team of 4 developers', 'Microservices architecture'],
-    color: 'from-blue-500 to-cyan-400',
-    tag: 'Current'
-  },
-  {
-    role: 'Frontend Engineer',
-    company: 'Creative Studio',
-    period: '2022 - 2023',
-    description: 'Developed interactive web experiences and marketing sites for high-profile clients using React, Three.js, and GSAP. Ensured pixel-perfect designs and deep accessibility compliance. Collaborated with design team to create award-winning digital experiences.',
-    achievements: ['Award-winning designs', '100% accessibility compliance', 'Interactive 3D experiences'],
-    color: 'from-purple-500 to-pink-500',
-    tag: null
-  },
-  {
-    role: 'Junior Web Developer',
-    company: 'StartUp Hub',
-    period: '2021 - 2022',
-    description: 'Assisted in the development of various internal tools and client-facing dashboards. Gained strong foundational skills in JavaScript, REST APIs, and responsive CSS. Contributed to the development of 5+ successful client projects.',
-    achievements: ['5+ client projects', 'REST API integration', 'Responsive design expertise'],
-    color: 'from-emerald-400 to-teal-500',
-    tag: null
-  },
-];
+import { useLanguage } from '../../context/LanguageContext';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -58,6 +29,25 @@ const itemVariants = {
 const Experience = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.2 });
+  const { t } = useLanguage();
+
+  const EXPERIENCES = [
+    {
+      ...t.experience.experiences[0],
+      color: 'from-blue-500 to-cyan-400',
+      tag: t.experience.current
+    },
+    {
+      ...t.experience.experiences[1],
+      color: 'from-purple-500 to-pink-500',
+      tag: null
+    },
+    {
+      ...t.experience.experiences[2],
+      color: 'from-emerald-400 to-teal-500',
+      tag: null
+    },
+  ];
 
   return (
     <section ref={ref} id="experience" className="section-padding bg-gradient-to-b from-[#0a0a0a] via-[#0f0f0f] to-[#0a0a0a] relative overflow-hidden">
@@ -87,7 +77,7 @@ const Experience = () => {
               transition={{ duration: 1, delay: 0.5 }}
             />
             <span className="text-blue-400 font-black tracking-[0.2em] text-xs uppercase relative">
-              Professional Journey
+              {t.experience.sectionTitle}
               <span className="absolute -bottom-1 left-0 w-full h-px bg-gradient-to-r from-blue-400 to-transparent"></span>
             </span>
             <motion.span 
@@ -104,8 +94,8 @@ const Experience = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <span className="text-white">Professional</span>{' '}
-            <span className="text-gradient-primary">Experience</span>
+            <span className="text-white">{t.experience.heading}</span>{' '}
+            <span className="text-gradient-primary">{t.experience.headingGradient}</span>
           </motion.h2>
           
           <motion.p 
@@ -114,7 +104,7 @@ const Experience = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            A timeline of my career growth, achievements, and key contributions
+            {t.experience.description}
           </motion.p>
         </motion.div>
 
@@ -184,7 +174,7 @@ const Experience = () => {
 
                   {/* Achievements */}
                   <div className="space-y-4">
-                    <h4 className="text-sm font-black text-gray-300 uppercase tracking-widest">Key Achievements</h4>
+                    <h4 className="text-sm font-black text-gray-300 uppercase tracking-widest">{t.experience.achievements}</h4>
                     <div className="grid md:grid-cols-3 gap-4">
                       {exp.achievements.map((achievement, i) => (
                         <motion.div

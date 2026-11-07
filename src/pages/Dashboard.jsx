@@ -42,6 +42,13 @@ const Dashboard = () => {
     fetchDashboardData();
   }, []);
 
+  const normalizeFeaturedValue = (value) => {
+    if (typeof value === 'boolean') return value;
+    if (typeof value === 'number') return value === 1 || value === 1.0;
+    if (typeof value === 'string') return ['1', 'true', 'yes', 'y'].includes(value.trim().toLowerCase());
+    return false;
+  };
+
   const fetchDashboardData = async () => {
     try {
       // Fetch messages
@@ -113,7 +120,7 @@ const Dashboard = () => {
         image: item.image || '',
         category: item.category || '',
         status: item.status || 'In Development',
-        featured: item.featured === 1,
+        featured: normalizeFeaturedValue(item.featured),
         demo_url: item.demo_url || '',
         github_url: item.github_url || '',
         technologies: Array.isArray(item.technologies) ? item.technologies.join(', ') : '',
@@ -408,7 +415,7 @@ const Dashboard = () => {
                             onError={(e) => { e.target.style.display = 'none'; }}
                           />
                         )}
-                        {project.featured === 1 && (
+                        {normalizeFeaturedValue(project.featured) && (
                           <div className="absolute top-3 right-3 px-3 py-1 bg-yellow-500/20 border border-yellow-400/40 rounded-full backdrop-blur-md">
                             <span className="text-yellow-400 text-xs font-black flex items-center gap-1">
                               <FiStar size={12} className="fill-yellow-400" />

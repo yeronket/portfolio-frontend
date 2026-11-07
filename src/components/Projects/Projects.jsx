@@ -1,30 +1,32 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import { FiExternalLink, FiGithub, FiCode, FiTrendingUp } from 'react-icons/fi';
+import { useLanguage } from '../../context/LanguageContext';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
-
-const FALLBACK_PROJECTS = [
-  {
-    id: 'fallback-1',
-    title: 'Your First Project',
-    subtitle: 'Add from Dashboard',
-    description: 'Go to the dashboard to add your projects. You can import from GitHub or add manually with title, description, images, and more!',
-    technologies: ['React', 'Node.js', 'TailwindCSS'],
-    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=800&fit=crop',
-    featured: 0,
-    stats: {},
-    demo_url: '/dashboard',
-    github_url: '#',
-    status: 'In Development',
-    category: 'Full Stack'
-  }
-];
 
 const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.1 });
   const [projects, setProjects] = useState([]);
+  const { t } = useLanguage();
+
+  const FALLBACK_PROJECTS = [
+    {
+      id: 'fallback-1',
+      title: t.projects.fallbackTitle,
+      subtitle: t.projects.fallbackSubtitle,
+      description: t.projects.fallbackDescription,
+      technologies: ['React', 'Node.js', 'TailwindCSS'],
+      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=800&fit=crop',
+      featured: 0,
+      stats: {},
+      demo_url: '/dashboard',
+      github_url: '#',
+      status: 'In Development',
+      category: 'Full Stack'
+    }
+  ];
 
   // Fetch projects from database
   useEffect(() => {
@@ -153,7 +155,7 @@ const Projects = () => {
               transition={{ duration: 1, delay: 0.5 }}
             />
             <span className="text-blue-400 font-black tracking-[0.2em] text-xs uppercase relative">
-              Featured Projects
+              {t.projects.sectionTitle}
               <span className="absolute -bottom-1 left-0 w-full h-px bg-gradient-to-r from-blue-400 to-transparent"></span>
             </span>
             <motion.span 
@@ -170,8 +172,8 @@ const Projects = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <span className="text-white">Featured</span>{' '}
-            <span className="text-gradient-primary">Work</span>
+            <span className="text-white">{t.projects.heading}</span>{' '}
+            <span className="text-gradient-primary">{t.projects.headingGradient}</span>
           </motion.h2>
           
           <motion.p 
@@ -180,7 +182,7 @@ const Projects = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            A showcase of my recent projects, experiments, and creative solutions
+            {t.projects.description}
           </motion.p>
         </motion.div>
 
@@ -283,13 +285,25 @@ const Projects = () => {
                         {project.demo_url && project.demo_url !== '#' && (
                           <a href={project.demo_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs md:text-sm font-black rounded-lg transition-colors">
                             <FiExternalLink size={14} />
-                            Demo
+                            {t.projects.demo}
                           </a>
                         )}
-                        {project.github_url && project.github_url !== '#' && (
-                          <a href={project.github_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-xs md:text-sm font-black rounded-lg transition-colors border border-gray-600">
+                        {project.github_url && project.github_url !== '#' && project.github_url !== '' && (
+                          <a 
+                            href={project.github_url} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            onClick={(e) => {
+                              console.log('GitHub URL:', project.github_url);
+                              if (!project.github_url || project.github_url === '#') {
+                                e.preventDefault();
+                                alert('GitHub URL not set for this project. Please add it in the dashboard.');
+                              }
+                            }}
+                            className="flex items-center gap-1.5 px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-xs md:text-sm font-black rounded-lg transition-colors border border-gray-600"
+                          >
                             <FiGithub size={14} />
-                            Code
+                            {t.projects.code}
                           </a>
                         )}
                       </div>
@@ -313,7 +327,7 @@ const Projects = () => {
             href="#contact"
             className="inline-flex items-center gap-3 px-8 py-4 glass backdrop-blur-xl text-white font-black text-base rounded-2xl border border-white/20 hover:border-white/40 hover:bg-white/10 transition-all group"
           >
-            <span>Let's Build Something Amazing</span>
+            <span>{t.projects.buildSomething}</span>
             <span>→</span>
           </a>
         </motion.div>

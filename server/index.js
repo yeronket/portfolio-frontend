@@ -1,7 +1,6 @@
 const express = require('express');
 const cors = require('cors');
 const nodemailer = require('nodemailer');
-const { buildGithubErrorMessage } = require('./github');
 require('dotenv').config();
 
 const app = express();
@@ -106,20 +105,15 @@ app.get('/api/github/repos', async (req, res) => {
 
     const response = await fetch(url, { headers });
     const text = await response.text();
-    let parsedBody = {};
-
-    try {
-      parsedBody = JSON.parse(text);
-    } catch (err) {
-      parsedBody = {};
-    }
 
     if (!response.ok) {
-      const errorMessage = buildGithubErrorMessage({
-        status: response.status,
-        payload: parsedBody,
-        hasToken: Boolean(process.env.GITHUB_TOKEN),
-      });
+      let errorMessage = 'Failed to fetch repositories';
+      try {
+        const parsed = JSON.parse(text);
+        errorMessage = parsed.message || errorMessage;
+      } catch (err) {
+        errorMessage = text || errorMessage;
+      }
 
       return res.status(response.status).json({
         error: errorMessage,
@@ -127,7 +121,7 @@ app.get('/api/github/repos', async (req, res) => {
       });
     }
 
-    const data = parsedBody;
+    const data = JSON.parse(text);
     const repos = Array.isArray(data)
       ? data.filter(repo => !repo.fork).sort((a, b) => b.stargazers_count - a.stargazers_count)
       : [];
@@ -317,7 +311,8 @@ app.post('/api/projects', async (req, res) => {
 
   const techString = JSON.stringify(technologies || []);
   const statsString = JSON.stringify(stats || {});
-  const featuredInt = featured ? 1 : 0;
+  const featuredBool = featured === true || featured === 1 || featured === '1' || String(featured).toLowerCase() === 'true';
+  const featuredInt = featuredBool ? 1 : 0;
 
   try {
     if (DB_TYPE === 'mysql') {
@@ -353,7 +348,8 @@ app.put('/api/projects/:id', async (req, res) => {
 
   const techString = JSON.stringify(technologies || []);
   const statsString = JSON.stringify(stats || {});
-  const featuredInt = featured ? 1 : 0;
+  const featuredBool = featured === true || featured === 1 || featured === '1' || String(featured).toLowerCase() === 'true';
+  const featuredInt = featuredBool ? 1 : 0;
 
   try {
     if (DB_TYPE === 'mysql') {
