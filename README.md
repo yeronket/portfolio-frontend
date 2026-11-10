@@ -2,6 +2,27 @@
 
 A stunning, fully responsive portfolio website built with React, Tailwind CSS, and Framer Motion. Features advanced animations, glass morphism effects, and modern design patterns.
 
+## ⚡ Quick Start (IMPORTANT!)
+
+**To see your projects, you must run BOTH servers:**
+
+```bash
+npm run dev
+```
+
+This starts:
+- 📦 Backend API (port 3001) - Serves your projects from database
+- 🎨 Frontend (port 5173) - Your portfolio website
+
+**⚠️ Keep the terminal open!** If you close it, projects will disappear.
+
+**Check server status anytime:**
+```bash
+./portfolio.sh status
+```
+
+📖 **New here?** Read [HOW_TO_START.md](HOW_TO_START.md) for detailed instructions.
+
 ## ✨ Features
 
 ### 🎨 Design & UI

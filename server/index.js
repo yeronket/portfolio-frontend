@@ -103,7 +103,16 @@ app.get('/api/github/repos', async (req, res) => {
       headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     }
 
-    const response = await fetch(url, { headers });
+    // Add timeout and signal for better error handling
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+
+    const response = await fetch(url, { 
+      headers,
+      signal: controller.signal
+    });
+    
+    clearTimeout(timeoutId);
     const text = await response.text();
 
     if (!response.ok) {
@@ -129,7 +138,24 @@ app.get('/api/github/repos', async (req, res) => {
     res.json(repos);
   } catch (error) {
     console.error('GitHub import error:', error);
-    res.status(500).json({ error: 'Failed to fetch repositories from GitHub.' });
+    
+    // Provide more specific error messages
+    let errorMessage = 'Failed to fetch repositories from GitHub.';
+    
+    if (error.name === 'AbortError') {
+      errorMessage = 'Request timeout. Please check your internet connection and try again.';
+    } else if (error.code === 'ENOTFOUND' || error.code === 'EAI_AGAIN') {
+      errorMessage = 'Cannot reach GitHub. Please check your internet connection or DNS settings.';
+    } else if (error.code === 'ECONNREFUSED') {
+      errorMessage = 'Connection refused. Please check your firewall or proxy settings.';
+    } else if (error.cause?.code === 'UND_ERR_CONNECT_TIMEOUT') {
+      errorMessage = 'Connection timeout. Please check your internet connection or try again later.';
+    }
+    
+    res.status(500).json({ 
+      error: errorMessage,
+      details: process.env.NODE_ENV === 'development' ? error.message : undefined
+    });
   }
 });
 

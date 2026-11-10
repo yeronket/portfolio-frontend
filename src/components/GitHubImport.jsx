@@ -189,8 +189,20 @@ const GitHubImport = ({ onImportComplete }) => {
         </div>
 
         {error && (
-          <div className="mt-4 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
-            {error}
+          <div className="mt-4 p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
+            <p className="text-red-400 text-sm font-bold mb-2">❌ Error</p>
+            <p className="text-red-400 text-sm">{error}</p>
+            {error.toLowerCase().includes('connection') || error.toLowerCase().includes('timeout') ? (
+              <div className="mt-3 pt-3 border-t border-red-500/20">
+                <p className="text-red-300 text-xs font-bold mb-1">Troubleshooting:</p>
+                <ul className="text-red-300 text-xs space-y-1 ml-4 list-disc">
+                  <li>Check your internet connection</li>
+                  <li>Verify you can access github.com in your browser</li>
+                  <li>Check if a firewall or proxy is blocking the connection</li>
+                  <li>Try restarting the backend server</li>
+                </ul>
+              </div>
+            ) : null}
           </div>
         )}
       </div>
