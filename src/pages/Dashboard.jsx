@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import {
   FiHome, FiFolder, FiMail, FiSettings,
   FiLogOut, FiEdit, FiTrash2, FiPlus, FiEye, FiBarChart2,
-  FiTrendingUp, FiMessageSquare, FiX, FiSave, FiStar
+  FiTrendingUp, FiMessageSquare, FiX, FiSave, FiStar, FiMenu
 } from 'react-icons/fi';
 import GitHubImport from '../components/GitHubImport';
 
@@ -36,6 +36,7 @@ const Dashboard = () => {
     stats: ''
   });
   const [loading, setLoading] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Fetch data on mount
   useEffect(() => {
@@ -238,8 +239,29 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white flex">
+      {/* Mobile Menu Button */}
+      <button
+        onClick={() => setSidebarOpen(!sidebarOpen)}
+        className="md:hidden fixed top-4 left-4 z-50 p-3 bg-[#0d0d0d] border border-white/10 rounded-xl text-white hover:bg-white/5"
+      >
+        <FiMenu size={24} />
+      </button>
+
+      {/* Overlay for mobile */}
+      {sidebarOpen && (
+        <div
+          className="md:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="w-64 bg-[#0d0d0d] border-r border-white/10 flex flex-col">
+      <aside className={`
+        fixed md:static top-0 left-0 h-full z-40
+        w-64 bg-[#0d0d0d] border-r border-white/10 flex flex-col
+        transform transition-transform duration-300 ease-in-out
+        ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+      `}>
         {/* Logo */}
         <div className="p-6 border-b border-white/10">
           <div className="flex items-center gap-3">
@@ -265,7 +287,10 @@ const Dashboard = () => {
           {navItems.map((item) => (
             <button
               key={item.id}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => {
+                setActiveTab(item.id);
+                setSidebarOpen(false);
+              }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all ${
                 activeTab === item.id
                   ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
@@ -302,9 +327,9 @@ const Dashboard = () => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1 overflow-y-auto w-full md:w-auto">
         {/* Header */}
-        <header className="bg-[#0d0d0d] border-b border-white/10 p-6">
+        <header className="bg-[#0d0d0d] border-b border-white/10 p-6 pl-20 md:pl-6">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-black capitalize">{activeTab}</h2>
