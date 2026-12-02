@@ -38,7 +38,7 @@ const Contact = () => {
       }
     } catch (error) {
       setStatus('error');
-      setErrorMessage('Network error. Please make sure the server is running on port 3000.');
+      setErrorMessage('Network error. Please make sure the backend server is running (port 3001).');
       console.error('Error:', error);
     }
   };
