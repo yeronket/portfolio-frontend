@@ -78,10 +78,59 @@ const Home = () => {
       </div>
 
       <div className="section-container grid md:grid-cols-2 gap-8 md:gap-12 items-start md:items-center relative z-10">
+        {/* Profile image - Shows first on mobile, second on desktop */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, rotateY: 20 }}
+          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+          transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.25, 0.25, 0.75] }}
+          className="relative md:order-2 order-1"
+        >
+          <div className="w-full aspect-square max-w-sm md:max-w-xl mx-auto relative cursor-pointer group">
+            {/* Multiple layered glows */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl rotate-6 opacity-0 group-hover:opacity-40 group-hover:rotate-3 transition-all duration-700 blur-2xl glow-primary" />
+            <div className="absolute inset-[-3px] bg-gradient-to-br from-blue-500/60 via-purple-500/60 to-pink-500/60 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse" />
+            
+            {/* Main image container */}
+            <div className="absolute inset-0 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-white/20 bg-white/5 group-hover:border-white/40 transition-all duration-500">
+              <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-blue-500/10"></div>
+              <img
+                src="/worku-profile.png"
+                alt="Worku Teshome"
+                className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 filter brightness-110 contrast-110"
+              />
+              
+              {/* Overlay gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            </div>
+            
+            {/* Enhanced floating badge */}
+            <motion.div 
+              className="absolute -bottom-4 md:-bottom-6 -right-4 md:-right-6 px-4 py-3 md:px-6 md:py-4 backdrop-blur-xl rounded-xl md:rounded-2xl shadow-2xl border border-white/20 bg-white/5 hover:border-white/40 transition-all duration-300 hover:scale-105"
+              animate={{ y: [0, -5, 0] }}
+              transition={{ duration: 4, repeat: Infinity }}
+            >
+              <div className="flex items-center gap-2 md:gap-3">
+                <div className="w-2 h-2 md:w-3 md:h-3 bg-green-400 rounded-full animate-pulse shadow-[0_0_10px_rgba(74,222,128,0.8)]"></div>
+                <div>
+                  <p className="text-[10px] md:text-xs font-black text-gray-400 uppercase tracking-widest">{t.home.availableFor}</p>
+                  <p className="text-xs md:text-sm font-black text-white">{t.home.freelanceWork}</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Decorative elements */}
+            <div className="absolute -top-4 -left-4 w-8 h-8 bg-blue-500/20 rounded-full blur-sm animate-pulse"></div>
+            <div className="absolute -bottom-2 -left-6 w-4 h-4 bg-purple-500/30 rounded-full blur-sm animate-pulse" style={{ animationDelay: '1s' }}></div>
+            <div className="absolute -top-2 -right-8 w-6 h-6 bg-indigo-500/25 rounded-full blur-sm animate-pulse" style={{ animationDelay: '2s' }}></div>
+          </div>
+        </motion.div>
+
+        {/* Text content - Shows second on mobile, first on desktop */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
+          className="md:order-1 order-2"
         >
           {/* Enhanced Section pill */}
           <motion.div 
@@ -237,53 +286,6 @@ const Home = () => {
               </motion.div>
             ))}
           </motion.div>
-        </motion.div>
-
-        {/* Enhanced Profile image */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotateY: 20 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.25, 0.25, 0.75] }}
-          className="relative hidden md:block"
-        >
-          <div className="w-full aspect-square max-w-xl mx-auto relative cursor-pointer group">
-            {/* Multiple layered glows */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-3xl rotate-6 opacity-0 group-hover:opacity-40 group-hover:rotate-3 transition-all duration-700 blur-2xl glow-primary" />
-            <div className="absolute inset-[-3px] bg-gradient-to-br from-blue-500/60 via-purple-500/60 to-pink-500/60 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse" />
-            
-            {/* Main image container */}
-            <div className="absolute inset-0 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-white/20 bg-white/5 group-hover:border-white/40 transition-all duration-500">
-              <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-blue-500/10"></div>
-              <img
-                src="/worku-profile.png"
-                alt="Worku"
-                className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 filter brightness-110 contrast-110"
-              />
-              
-              {/* Overlay gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            </div>
-            
-            {/* Enhanced floating badge */}
-            <motion.div 
-              className="absolute -bottom-6 -right-6 px-6 py-4 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 bg-white/5 hover:border-white/40 transition-all duration-300 hover:scale-105"
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse shadow-[0_0_10px_rgba(74,222,128,0.8)]"></div>
-                <div>
-                  <p className="text-xs font-black text-gray-400 uppercase tracking-widest">{t.home.availableFor}</p>
-                  <p className="text-sm font-black text-white">{t.home.freelanceWork}</p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Decorative elements */}
-            <div className="absolute -top-4 -left-4 w-8 h-8 bg-blue-500/20 rounded-full blur-sm animate-pulse"></div>
-            <div className="absolute -bottom-2 -left-6 w-4 h-4 bg-purple-500/30 rounded-full blur-sm animate-pulse" style={{ animationDelay: '1s' }}></div>
-            <div className="absolute -top-2 -right-8 w-6 h-6 bg-indigo-500/25 rounded-full blur-sm animate-pulse" style={{ animationDelay: '2s' }}></div>
-          </div>
         </motion.div>
       </div>
     </section>
