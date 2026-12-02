@@ -27,12 +27,6 @@ function App() {
           <p className="text-gray-500 text-sm font-medium">
             © 2024 Worku. Built with React, Tailwind CSS, and Framer Motion.
           </p>
-          <a 
-            href="/dashboard" 
-            className="inline-block mt-4 px-4 py-2 text-xs text-gray-600 hover:text-blue-400 transition-colors font-bold"
-          >
-            Admin Dashboard
-          </a>
         </div>
       </footer>
     </div>

@@ -288,7 +288,11 @@ const Dashboard = () => {
             View Portfolio
           </a>
           <button
-            onClick={() => window.location.href = '/'}
+            onClick={() => {
+              localStorage.removeItem('isAuthenticated');
+              localStorage.removeItem('authTime');
+              window.location.href = '/login';
+            }}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10 font-bold transition-all"
           >
             <FiLogOut size={20} />
